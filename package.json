@@ -1,0 +1,112 @@
+{
+  "name": "@topo-js/medusa-plugin-product-relations",
+  "version": "1.0.0",
+  "description": "Cross-sells and upsells for Medusa 2: hand-picked, ordered product lists per product, admin widget and store API.",
+  "license": "MIT",
+  "author": "TOPO",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/topo-js/medusa-plugin-product-relations.git"
+  },
+  "keywords": [
+    "medusa-v2",
+    "medusa-plugin-integration",
+    "medusa-plugin-other",
+    "medusa",
+    "medusa-plugin",
+    "cross-sell",
+    "upsell",
+    "related-products",
+    "product-recommendations",
+    "ecommerce"
+  ],
+  "files": [
+    ".medusa/server",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./workflows": "./.medusa/server/src/workflows/index.js",
+    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./providers/*": "./.medusa/server/src/providers/*/index.js",
+    "./*": "./.medusa/server/src/*.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "medusa plugin:build",
+    "dev": "medusa plugin:develop",
+    "prepublishOnly": "medusa plugin:build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "6.0.0",
+    "@medusajs/admin-sdk": "2.23.0",
+    "@medusajs/cli": "2.23.0",
+    "@medusajs/dashboard": "2.23.0",
+    "@medusajs/framework": "2.23.0",
+    "@medusajs/icons": "2.23.0",
+    "@medusajs/js-sdk": "2.23.0",
+    "@medusajs/medusa": "2.23.0",
+    "@medusajs/test-utils": "2.23.0",
+    "@medusajs/ui": "4.3.0",
+    "@swc/core": "^1.7.28",
+    "@swc/jest": "^0.2.36",
+    "@tanstack/react-query": "5.107.1",
+    "@topo-js/eslint-config": "^1.0.0",
+    "@types/jest": "^29.5.13",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/react": "^19.3.0",
+    "ajv": "^8.20.0",
+    "eslint": "^9.39.4",
+    "jest": "^29.7.0",
+    "jiti": "^2.7.0",
+    "jsonwebtoken": "^9.0.3",
+    "prettier": "^3.2.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "7.92.0",
+    "react-i18next": "18.0.1",
+    "react-router-dom": "7.18.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@hookform/resolvers": "^6.0.0",
+    "@medusajs/admin-sdk": "^2.23.0",
+    "@medusajs/dashboard": "^2.23.0",
+    "@medusajs/framework": "^2.23.0",
+    "@medusajs/medusa": "^2.23.0",
+    "react-hook-form": "^7.0.0",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/topo-js/medusa-plugin-product-relations#readme",
+  "bugs": {
+    "url": "https://github.com/topo-js/medusa-plugin-product-relations/issues"
+  },
+  "overrides": {
+    "@hookform/resolvers": {
+      "effect": "^3.22.5"
+    }
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.0",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2"
+  }
+}

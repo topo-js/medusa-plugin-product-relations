@@ -1,0 +1,18 @@
+export const defaultAdminProductRelationListFields = [
+  "id",
+  "product_id",
+  "type",
+  "title",
+  "description",
+  "metadata",
+  "relations.id",
+  "relations.related_product_id",
+  "relations.related_variant_id",
+  "relations.rank",
+  "relations.metadata",
+  "relations.product.id",
+  "relations.product.title",
+  "relations.product.handle",
+  "relations.product.thumbnail",
+  "relations.product.status",
+];

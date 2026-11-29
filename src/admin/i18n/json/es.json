@@ -1,0 +1,40 @@
+{
+  "topojsProductRelations": {
+    "types": {
+      "cross_sell": {
+        "title": "Cross sell",
+        "subtitle": "Productos que complementan a este."
+      },
+      "upsell": {
+        "title": "Upsell",
+        "subtitle": "Versiones superiores o alternativas mejores a este producto."
+      }
+    },
+    "actions": {
+      "editDetails": "Editar título y descripción",
+      "editProducts": "Editar productos"
+    },
+    "fields": {
+      "title": "Título",
+      "titleHint": "Déjalo vacío para mostrar el título por defecto de la tienda. Tradúcelo en Ajustes > Traducciones.",
+      "description": "Descripción",
+      "defaultTitle": "Por defecto de la tienda"
+    },
+    "products": {
+      "empty": "Todavía no hay productos",
+      "emptyMessage": "Añade los productos que se mostrarán con este.",
+      "noResults": "Ningún producto coincide con la búsqueda.",
+      "selected": "Productos seleccionados ({{count}})",
+      "selectedEmpty": "Selecciona productos en la tabla. Arrástralos aquí para ordenarlos.",
+      "drag": "Arrastrar para ordenar {{title}}",
+      "remove": "Quitar {{title}}",
+      "deleted": "Producto eliminado",
+      "variantOnly": "Solo una variante",
+      "bidirectional": "Añadir también este producto al cross sell de los productos seleccionados"
+    },
+    "toast": {
+      "saved": "{{type}} guardado",
+      "saveFailed": "No se pudo guardar: {{message}}"
+    }
+  }
+}

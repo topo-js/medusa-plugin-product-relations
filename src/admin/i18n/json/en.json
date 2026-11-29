@@ -1,0 +1,40 @@
+{
+  "topojsProductRelations": {
+    "types": {
+      "cross_sell": {
+        "title": "Cross sell",
+        "subtitle": "Products that go with this one."
+      },
+      "upsell": {
+        "title": "Upsell",
+        "subtitle": "Step-up versions or better alternatives to this product."
+      }
+    },
+    "actions": {
+      "editDetails": "Edit title and description",
+      "editProducts": "Edit products"
+    },
+    "fields": {
+      "title": "Title",
+      "titleHint": "Leave it empty to show the storefront's default title. Translate it in Settings > Translations.",
+      "description": "Description",
+      "defaultTitle": "Storefront default"
+    },
+    "products": {
+      "empty": "No products yet",
+      "emptyMessage": "Add the products to show with this one.",
+      "noResults": "No products match the search.",
+      "selected": "Selected products ({{count}})",
+      "selectedEmpty": "Select products in the table. Drag them here to set their order.",
+      "drag": "Drag to reorder {{title}}",
+      "remove": "Remove {{title}}",
+      "deleted": "Deleted product",
+      "variantOnly": "One variant only",
+      "bidirectional": "Also add this product to the cross sells of the selected products"
+    },
+    "toast": {
+      "saved": "{{type}} saved",
+      "saveFailed": "Could not save: {{message}}"
+    }
+  }
+}
