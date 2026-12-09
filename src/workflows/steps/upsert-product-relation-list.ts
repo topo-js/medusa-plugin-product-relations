@@ -28,7 +28,17 @@ type Compensation =
       created_relation_ids: string[];
     };
 
-const toRow = (r: any): RelationRow => ({
+// A relation as the module service returns it.
+type StoredRelation = {
+  id: string;
+  list_id: string;
+  related_product_id: string;
+  related_variant_id?: string | null;
+  rank: number;
+  metadata?: Record<string, unknown> | null;
+};
+
+const toRow = (r: StoredRelation): RelationRow => ({
   id: r.id,
   list_id: r.list_id,
   related_product_id: r.related_product_id,

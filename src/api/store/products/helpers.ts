@@ -1,4 +1,5 @@
 import type { MedusaStoreRequest } from "@medusajs/framework/http";
+import type { HttpTypes } from "@medusajs/framework/types";
 import {
   ContainerRegistrationKeys,
   getVariantAvailability,
@@ -76,10 +77,26 @@ export type ListRelatedProductsInput = {
   limit?: number;
 };
 
+// A list as the store routes read it: its texts and products by rank.
+export type StoreProductRelationList = {
+  id: string;
+  product_id: string;
+  type: ProductRelationType;
+  title: string | null;
+  description: string | null;
+  metadata: Record<string, unknown> | null;
+  relations: {
+    related_product_id: string;
+    related_variant_id: string | null;
+    rank: number;
+  }[];
+};
+
 export type RelatedProductsResult = {
   type: ProductRelationType;
-  lists: Record<string, any>[];
-  products: Record<string, any>[];
+  lists: StoreProductRelationList[];
+  // Core's StoreProduct, with the request's fields, prices and taxes.
+  products: HttpTypes.StoreProduct[];
 }[];
 
 /**
@@ -123,7 +140,9 @@ export const listRelatedProducts = async (
   );
 
   // Lists in product_ids order, products by rank.
-  const ordered = lists
+  const ordered: StoreProductRelationList[] = (
+    lists as StoreProductRelationList[]
+  )
     .sort(
       (a, b) =>
         input.product_ids.indexOf(a.product_id) -
@@ -155,7 +174,7 @@ export const listRelatedProducts = async (
   const byId = new Map(products.map((p) => [p.id, p]));
   const stock = await fetchStock(req, products, input.sales_channel_id);
 
-  const purchasable = (variant: Record<string, any>) =>
+  const purchasable = (variant: HttpTypes.StoreProductVariant) =>
     (!req.pricingContext ||
       variant.calculated_price?.calculated_amount != null) &&
     (!(variant.id in stock) || stock[variant.id] > 0);
@@ -165,7 +184,7 @@ export const listRelatedProducts = async (
 
   return types.map((type) => {
     const ofType = ordered.filter((list) => list.type === type);
-    const picked: Record<string, any>[] = [];
+    const picked: HttpTypes.StoreProduct[] = [];
 
     for (const r of ofType.flatMap((list) => list.relations)) {
       const product = byId.get(r.related_product_id);
@@ -176,8 +195,7 @@ export const listRelatedProducts = async (
 
       // A relation to one variant offers only that variant.
       const variants = (product.variants ?? []).filter(
-        (v: Record<string, any>) =>
-          !r.related_variant_id || v.id === r.related_variant_id,
+        (v) => !r.related_variant_id || v.id === r.related_variant_id,
       );
 
       if (!variants.some(purchasable)) {
@@ -213,7 +231,7 @@ const fetchProducts = async (
     { relation: "variants" },
   );
 
-  const context: Record<string, any> = {};
+  const context: Record<string, Record<string, unknown>> = {};
 
   if (req.pricingContext) {
     context.variants = {
@@ -240,13 +258,13 @@ const fetchProducts = async (
 
   await wrapProductsWithTaxPrices(req as never, products as never);
 
-  return products as Record<string, any>[];
+  return products as unknown as HttpTypes.StoreProduct[];
 };
 
 // Available quantity of each managed variant without backorders.
 const fetchStock = async (
   req: MedusaStoreRequest<unknown>,
-  products: Record<string, any>[],
+  products: HttpTypes.StoreProduct[],
   salesChannelId?: string | null,
 ): Promise<Record<string, number>> => {
   const channel =
@@ -254,10 +272,8 @@ const fetchStock = async (
 
   const managed = products.flatMap((p) =>
     (p.variants ?? [])
-      .filter(
-        (v: Record<string, any>) => v.manage_inventory && !v.allow_backorder,
-      )
-      .map((v: Record<string, any>) => v.id as string),
+      .filter((v) => v.manage_inventory && !v.allow_backorder)
+      .map((v) => v.id),
   );
 
   if (!channel || !managed.length) {
