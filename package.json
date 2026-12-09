@@ -1,6 +1,6 @@
 {
   "name": "@topo-js/medusa-plugin-product-relations",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Cross-sells and upsells for Medusa 2: hand-picked, ordered product lists per product, admin widget and store API.",
   "license": "MIT",
   "author": "TOPO",
